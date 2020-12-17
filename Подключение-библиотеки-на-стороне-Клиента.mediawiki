@@ -4,19 +4,22 @@
 `
    public ServerSocket Socket { get; private set; } = null;
 `
+
 Установка соединения с сервером
   `
   Socket = new ServerSocket(ip, port);
   Socket.Connection();
   `
+
 При успешном подключении Socket.NetworkStatus будет иметь статус "СONNECTED".
 
 Создание пакета для записи данных и отправки их на сервер
-`
+`    
  Packet packet = new Packet(Channel.Reliable);//Параметр конструктора - канал по которому будет отправлен пакет
-        packet.WriteType(Types.ReliableTest);//Тип пакета - используется для привязки его к методу в котором он будет обработан 
-        packet.WriteInt(999999);//Запись данных
+ packet.WriteType(Types.ReliableTest);//Тип пакета - используется для привязки его к методу в котором он будет обработан 
+ packet.WriteInt(999999);//Запись данных
 `
+
 Отправка пакетов на сервер    
  `Socket.Send(packet);`
     
@@ -34,12 +37,10 @@
         //Регистрируем метод ReliableTest для обработки пакета с типом ReliableTest
         HandlersStorage.RegisterHandler(Types.ReliableTest, ReliableTest);
     }
-
     private void ReliableTest(Packet packet)
     {
         int i = packet.ReadInt();//Считывание данных из полученного пакета
     }
-
     private void OnDestroy()
     {
         //Отписываемся от обработки пакета с типом ReliableTest если метод больше недоступен
@@ -48,10 +49,9 @@
 `
 
 Незабываем закрывать соединения после окончания работы с сервером
- `  private void OnDestroy()
+ ` 
+    private void OnDestroy()
     {
         Socket?.Close();
     }
  `
-
-Регистрация 
