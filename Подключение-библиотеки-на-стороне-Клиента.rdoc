@@ -20,7 +20,7 @@
 
 
 Отправка пакетов на сервер    
-Socket.Send(packet);
+ Socket.Send(packet);
     
 Полученные пакеты от сервера будут сохраняться в очереди, покуда не будет вызван метод для их обработки 
     private void Update()
@@ -48,7 +48,8 @@ Socket.Send(packet);
 
 Незабываем закрывать соединения после окончания работы с сервером
 
-private void OnDestroy(){ 
-Socket?.Close();
- }
+    private void OnDestroy()
+    {
+       Socket?.Close();
+    }
  
